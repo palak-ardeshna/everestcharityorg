@@ -1,6 +1,7 @@
 node_modules
 .next
 out
+everestcharityorg-site.zip
 .env*.local
 .DS_Store
 *.tsbuildinfo

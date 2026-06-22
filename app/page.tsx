@@ -4,6 +4,8 @@ import { tools } from '@/lib/tools';
 import { articles } from '@/lib/articles';
 import { categories } from '@/lib/categories';
 import { TemplateCard, ToolCard, ArticleCard, CategoryCard } from '@/components/Cards';
+import { CardImage } from '@/components/CardImage';
+import { templateImage } from '@/lib/images';
 import { SectionHeader } from '@/components/Section';
 import { Newsletter } from '@/components/Newsletter';
 
@@ -47,14 +49,13 @@ export default function Home() {
         <div className="relative">
           <div className="grid grid-cols-2 gap-4">
             {featured.slice(0, 4).map((t, i) => (
-              <div
+              <CardImage
                 key={t.slug}
-                className={`card grid aspect-[4/3] place-items-center bg-gradient-to-br from-brand-light to-surface text-4xl ${
-                  i % 2 ? 'translate-y-4' : ''
-                }`}
-              >
-                {categories.find((c) => c.slug === t.category)?.emoji}
-              </div>
+                src={templateImage[t.slug]}
+                emoji={categories.find((c) => c.slug === t.category)?.emoji}
+                className={`card aspect-[4/3] ${i % 2 ? 'translate-y-4' : ''}`}
+                emojiClassName="text-4xl"
+              />
             ))}
           </div>
         </div>

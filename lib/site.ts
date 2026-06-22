@@ -1,7 +1,7 @@
 export const site = {
   name: 'TemplateNest',
-  domain: 'templatenest.io',
-  url: 'https://templatenest.io',
+  domain: 'everestcharityorg.org',
+  url: 'https://everestcharityorg.org',
   tagline: 'Ready-to-Use Templates That Save Hours Every Week',
   description:
     'Discover productivity, study, career, business, and creator templates plus free tools designed to help you get organized and work smarter.',

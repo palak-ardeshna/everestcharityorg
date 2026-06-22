@@ -5,6 +5,9 @@ import { useState } from 'react';
 type State = 'idle' | 'sending' | 'success' | 'error';
 const field = 'w-full rounded-lg border border-line px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30';
 
+// Web3Forms access key — get a free one at https://web3forms.com (it's safe to expose publicly).
+const WEB3FORMS_ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || '';
+
 export function ContactForm() {
   const [state, setState] = useState<State>('idle');
   const [error, setError] = useState('');
@@ -17,12 +20,19 @@ export function ContactForm() {
     setState('sending');
     setError('');
     try {
-      const res = await fetch('/api/contact', {
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          name: data.name,
+          email: data.email,
+          subject: `[Contact] ${data.subject}`,
+          message: data.message,
+        }),
       });
-      if (!res.ok) throw new Error((await res.json()).error || 'Something went wrong');
+      const json = await res.json();
+      if (!res.ok || !json.success) throw new Error(json.message || 'Something went wrong');
       setState('success');
       form.reset();
     } catch (err) {

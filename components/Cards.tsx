@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { CardImage } from '@/components/CardImage';
+import { templateImage, blogImage } from '@/lib/images';
 import type { Template } from '@/lib/templates';
 import type { Tool } from '@/lib/tools';
 import type { Article } from '@/lib/articles';
@@ -17,9 +19,12 @@ export function TemplateCard({ t }: { t: Template }) {
   const cat = getCategory(t.category);
   return (
     <Link href={`/templates/${t.slug}`} className="card flex flex-col p-5">
-      <div className="mb-4 grid aspect-[16/10] place-items-center rounded-lg bg-gradient-to-br from-brand-light to-surface text-4xl">
-        {cat?.emoji ?? '📄'}
-      </div>
+      <CardImage
+        src={templateImage[t.slug]}
+        emoji={cat?.emoji ?? '📄'}
+        className="mb-4 aspect-[16/10] rounded-lg"
+        emojiClassName="text-4xl"
+      />
       <div className="flex items-center justify-between">
         <span className="pill bg-surface text-muted">{cat?.name}</span>
         <span className={`pill ${t.tier === 'Free' ? 'bg-accent-light text-accent-dark' : 'bg-brand-light text-brand-dark'}`}>
@@ -48,9 +53,12 @@ export function ToolCard({ t }: { t: Tool }) {
 export function ArticleCard({ a }: { a: Article }) {
   return (
     <Link href={`/blog/${a.slug}`} className="card flex flex-col overflow-hidden">
-      <div className="grid aspect-[16/9] place-items-center bg-gradient-to-br from-brand-light to-surface text-3xl">
-        ✍️
-      </div>
+      <CardImage
+        src={blogImage[a.slug]}
+        emoji="✍️"
+        className="aspect-[16/9]"
+        emojiClassName="text-3xl"
+      />
       <div className="flex flex-1 flex-col p-5">
         <span className="pill w-fit bg-surface text-muted">{a.categoryLabel}</span>
         <h3 className="mt-3 text-base font-semibold text-ink">{a.title}</h3>

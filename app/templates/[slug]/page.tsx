@@ -7,6 +7,8 @@ import { getArticle } from '@/lib/articles';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { FAQ } from '@/components/FAQ';
 import { TemplateCard } from '@/components/Cards';
+import { CardImage } from '@/components/CardImage';
+import { templateImage } from '@/lib/images';
 import { JsonLd } from '@/components/JsonLd';
 import { site } from '@/lib/site';
 
@@ -59,9 +61,12 @@ export default function TemplateDetail({ params }: { params: { slug: string } })
       />
 
       <section className="container-tn grid gap-10 py-8 lg:grid-cols-2">
-        <div className="grid aspect-[4/3] place-items-center rounded-card border border-line bg-gradient-to-br from-brand-light to-surface text-7xl">
-          {cat?.emoji}
-        </div>
+        <CardImage
+          src={templateImage[t.slug]}
+          emoji={cat?.emoji}
+          className="aspect-[4/3] rounded-card border border-line"
+          emojiClassName="text-7xl"
+        />
         <div>
           <div className="flex items-center gap-2">
             <span className="pill bg-surface text-muted">{cat?.name}</span>
