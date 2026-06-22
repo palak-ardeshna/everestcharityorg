@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-body antialiased;
+  font-feature-settings: 'cv11', 'ss01';
+}
+
+h1, h2, h3, h4 {
+  @apply text-ink font-semibold tracking-tight;
+}
+
+@layer components {
+  .container-tn {
+    @apply mx-auto w-full max-w-content px-5 sm:px-6 lg:px-8;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40;
+  }
+  .btn-primary {
+    @apply btn bg-brand text-white hover:bg-brand-dark;
+  }
+  .btn-accent {
+    @apply btn bg-accent text-white hover:bg-accent-dark;
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-white text-ink hover:border-brand hover:text-brand;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium;
+  }
+  .card {
+    @apply rounded-card border border-line bg-white shadow-card transition hover:-translate-y-0.5 hover:shadow-lg;
+  }
+  .prose-tn {
+    @apply max-w-prose text-[17px] leading-8 text-body;
+  }
+  .prose-tn h2 {
+    @apply mt-10 mb-3 text-2xl;
+  }
+  .prose-tn h3 {
+    @apply mt-7 mb-2 text-xl;
+  }
+  .prose-tn p {
+    @apply mb-4;
+  }
+  .prose-tn a {
+    @apply text-brand underline underline-offset-2 hover:text-brand-dark;
+  }
+  .prose-tn ul {
+    @apply mb-4 list-disc space-y-1 pl-6;
+  }
+}
